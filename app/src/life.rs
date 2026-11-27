@@ -451,8 +451,8 @@ impl Game {
         }
         if (always || (3..=10).contains(&m)) && daylight > 0.0 {
             // Bees working round the finds on the ground.
-            for i in 0..day.finds.len() {
-                if !matches!(day.finds[i], crate::day::Find::Ground(_)) {
+            for (i, find) in day.finds.iter().enumerate() {
+                if !matches!(find, crate::day::Find::Ground(_)) {
                     continue;
                 }
                 let Some((fx, fy)) = self.day_spot(i) else {
